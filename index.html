@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -35,6 +35,9 @@
         <span class="mono-meta" id="ottawa-clock" title="Ottawa local time">--:-- EST</span>
       </div>
     </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main id="top">
@@ -49,7 +52,10 @@
 
             </div>
 
-            <h1 class="hero-title">Krish Shah</h1>
+            <h1 class="hero-title" id="hero-name" aria-label="Krish Shah" title="Hover or click">
+              <span class="name-word name-first" aria-hidden="true">Krish</span>
+              <span class="name-word name-last" aria-hidden="true">Shah</span>
+            </h1>
 
             <p class="hero-summary">
               I'm an Honours Computer Science (Co-Op) student at the University of Ottawa and an incoming Software
@@ -106,6 +112,32 @@
       </div>
     </section>
 
+    <!-- SCROLL-VELOCITY TICKER -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track">
+        <div class="ticker-group">
+          <span>C++ Systems</span><span class="ticker-sep">/</span>
+          <span>Real-Time Visualization</span><span class="ticker-sep">/</span>
+          <span>Reinforcement Learning</span><span class="ticker-sep">/</span>
+          <span>ONNX Runtime</span><span class="ticker-sep">/</span>
+          <span>CAN Bus Telemetry</span><span class="ticker-sep">/</span>
+          <span>AWS Serverless</span><span class="ticker-sep">/</span>
+          <span>FastAPI &amp; PyTorch</span><span class="ticker-sep">/</span>
+          <span>Terraform</span><span class="ticker-sep">/</span>
+        </div>
+        <div class="ticker-group">
+          <span>C++ Systems</span><span class="ticker-sep">/</span>
+          <span>Real-Time Visualization</span><span class="ticker-sep">/</span>
+          <span>Reinforcement Learning</span><span class="ticker-sep">/</span>
+          <span>ONNX Runtime</span><span class="ticker-sep">/</span>
+          <span>CAN Bus Telemetry</span><span class="ticker-sep">/</span>
+          <span>AWS Serverless</span><span class="ticker-sep">/</span>
+          <span>FastAPI &amp; PyTorch</span><span class="ticker-sep">/</span>
+          <span>Terraform</span><span class="ticker-sep">/</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 02. EXPERIENCE -->
     <section id="experience" class="section section-bordered">
       <div class="container">
@@ -116,7 +148,10 @@
           </div>
         </div>
 
-        <div class="exp-list">
+        <div class="exp-list" id="exp-timeline">
+          <div class="exp-spine" aria-hidden="true">
+            <div class="exp-spine-fill" id="exp-spine-fill"></div>
+          </div>
 
           <article class="exp-row">
             <div class="exp-meta">

@@ -31,6 +31,7 @@
   --positive: #3ecf8e;
 
   /* Typography */
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -102,6 +103,25 @@ button, input {
   border-bottom: 1px solid var(--border);
 }
 
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
 .header-inner {
   height: 56px;
   display: flex;
@@ -147,6 +167,11 @@ button, input {
 }
 
 .site-nav a:hover {
+  color: var(--text-primary);
+  background: var(--surface-raised);
+}
+
+.site-nav a.is-active {
   color: var(--text-primary);
   background: var(--surface-raised);
 }
@@ -294,12 +319,12 @@ button, input {
 }
 
 .hero-coords {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
   color: var(--text-muted);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .sep {
@@ -308,12 +333,57 @@ button, input {
 }
 
 .hero-title {
-  font-size: clamp(32px, 4.4vw, 48px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8.5vw, 92px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
   color: var(--text-primary);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.24em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.name-word {
+  display: inline-flex;
+}
+
+.name-last {
+  color: var(--accent);
+}
+
+.name-char {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.22s var(--ease), color 0.15s var(--ease);
+  will-change: transform;
+}
+
+.name-char.is-hovered {
+  transform: translateY(-8px) rotate(-3deg);
+  color: var(--accent);
+}
+
+.name-last .name-char.is-hovered {
+  color: var(--text-primary);
+}
+
+.name-char.is-scrambling {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-char {
+    transition: none;
+  }
+  .name-char.is-hovered {
+    transform: none;
+  }
 }
 
 .hero-summary {
@@ -379,15 +449,72 @@ button, input {
 }
 
 /* ==========================================================================
+   SCROLL-VELOCITY TICKER
+   ========================================================================== */
+
+.ticker-band {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  padding: 14px 0;
+  user-select: none;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ticker-sep {
+  color: var(--accent);
+  opacity: 0.65;
+}
+
+/* ==========================================================================
    EXPERIENCE
    ========================================================================== */
 
 .exp-list {
+  position: relative;
   display: flex;
   flex-direction: column;
+  padding-left: 28px;
+}
+
+.exp-spine {
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--border);
+}
+
+.exp-spine-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
 }
 
 .exp-row {
+  position: relative;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 32px;
@@ -395,7 +522,29 @@ button, input {
   border-top: 1px solid var(--border);
 }
 
-.exp-row:first-child {
+.exp-row::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 34px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.exp-row:first-of-type::before {
+  top: 6px;
+}
+
+.exp-row.is-reached::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.exp-row:first-of-type {
   padding-top: 0;
   border-top: none;
 }
